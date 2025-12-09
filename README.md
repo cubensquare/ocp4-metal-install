@@ -1,4 +1,3 @@
-<<<<<<< HEAD
 # OpenShift 4 Bare Metal Install - User Provisioned Infrastructure (UPI)
 
 - [OpenShift 4 Bare Metal Install - User Provisioned Infrastructure (UPI)](#openshift-4-bare-metal-install---user-provisioned-infrastructure-upi)
@@ -685,4 +684,3 @@ wget https://mirror.openshift.com/pub/openshift-v4/x86_64/dependencies/rhcos/4.1
    ```bash
    oc edit schedulers.config.openshift.io cluster
    ```
-=======
