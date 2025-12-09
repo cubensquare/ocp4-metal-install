@@ -138,10 +138,10 @@ wget https://mirror.openshift.com/pub/openshift-v4/x86_64/dependencies/rhcos/4.1
    dnf install git -y
    ```
 
-1. Download [config files](https://github.com/ryanhay/ocp4-metal-install) for each of the services
+1. Download [config files](https://github.com/cubensquare/ocp4-metal-install) for each of the services
 
    ```bash
-   git clone https://github.com/ryanhay/ocp4-metal-install
+   git clone https://github.com/cubensquare/ocp4-metal-install
    ```
 
 1. OPTIONAL: Create a file '~/.vimrc' and paste the following (this helps with editing in vim, particularly yaml files):
@@ -160,7 +160,7 @@ wget https://mirror.openshift.com/pub/openshift-v4/x86_64/dependencies/rhcos/4.1
    export KUBE_EDITOR="vim"
    ```
 
-1. Set a Static IP for OCP network interface `nmtui-edit ens224` or edit `/etc/sysconfig/network-scripts/ifcfg-ens224`
+1. Set a Static IP for OCP network interface `nmtui-edit ens36` or edit `/etc/sysconfig/network-scripts/ifcfg-ens36`
 
    - **Address**: 192.168.22.1
    - **DNS Server**: 127.0.0.1
@@ -168,15 +168,15 @@ wget https://mirror.openshift.com/pub/openshift-v4/x86_64/dependencies/rhcos/4.1
    - Never use this network for default route
    - Automatically connect
 
-   > If changes arent applied automatically you can bounce the NIC with `nmcli connection down ens224` and `nmcli connection up ens224`
+   > If changes arent applied automatically you can bounce the NIC with `nmcli connection down ens36` and `nmcli connection up ens36`
 
 1. Setup firewalld
 
    Create **internal** and **external** zones
 
    ```bash
-   nmcli connection modify ens224 connection.zone internal
-   nmcli connection modify ens192 connection.zone external
+   nmcli connection modify ens36 connection.zone internal
+   nmcli connection modify ens33 connection.zone external
    ```
 
    View zones:
@@ -247,7 +247,7 @@ wget https://mirror.openshift.com/pub/openshift-v4/x86_64/dependencies/rhcos/4.1
 
    > At the moment DNS will still be pointing to the LAN DNS server. You can see this by testing with `dig ocp.lan`.
 
-   Change the LAN nic (ens192) to use 127.0.0.1 for DNS AND ensure `Ignore automatically Obtained DNS parameters` is ticked
+   Change the LAN nic (ens33) to use 127.0.0.1 for DNS AND ensure `Ignore automatically Obtained DNS parameters` is ticked
 
    ```bash
    nmtui-edit ens192
