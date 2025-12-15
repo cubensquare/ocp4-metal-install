@@ -88,10 +88,10 @@
 1. Boot the ocp-svc VM
 
 Download all required files : [ V 4.19.0 ]
-wget https://mirror.openshift.com/pub/openshift-v4/x86_64/clients/ocp/4.19.0/openshift-install-linux-4.19.0.tar.gz
-wget https://mirror.openshift.com/pub/openshift-v4/x86_64/clients/ocp/4.19.0/openshift-client-linux-4.19.0.tar.gz
-wget https://mirror.openshift.com/pub/openshift-v4/x86_64/dependencies/rhcos/4.19/4.19.0/rhcos-4.19.0-x86_64-live-iso.x86_64.iso
-wget https://mirror.openshift.com/pub/openshift-v4/x86_64/dependencies/rhcos/4.19/4.19.0/rhcos-4.19.0-x86_64-metal.x86_64.raw.gz
+- wget https://mirror.openshift.com/pub/openshift-v4/x86_64/clients/ocp/4.19.0/openshift-install-linux-4.19.0.tar.gz
+- wget https://mirror.openshift.com/pub/openshift-v4/x86_64/clients/ocp/4.19.0/openshift-client-linux-4.19.0.tar.gz
+- wget https://mirror.openshift.com/pub/openshift-v4/x86_64/dependencies/rhcos/4.19/4.19.0/rhcos-4.19.0-x86_64-live-iso.x86_64.iso
+- wget https://mirror.openshift.com/pub/openshift-v4/x86_64/dependencies/rhcos/4.19/4.19.0/rhcos-4.19.0-x86_64-metal.x86_64.raw.gz
 
 
 1. Move the files downloaded from the RedHat Cluster Manager site to the ocp-svc node
@@ -161,6 +161,10 @@ wget https://mirror.openshift.com/pub/openshift-v4/x86_64/dependencies/rhcos/4.1
    ```
 
 1. Set a Static IP for OCP network interface `nmtui-edit ens36` or edit `/etc/sysconfig/network-scripts/ifcfg-ens36`
+  - Command to create a new connection
+    ```bash
+     nmtui connection add con-name ens36  ifname ens36 type ethernet autoconnect yes ip4 192.168.22.1/24
+    ``` 
 
    - **Address**: 192.168.22.1
    - **DNS Server**: 127.0.0.1
@@ -250,7 +254,7 @@ wget https://mirror.openshift.com/pub/openshift-v4/x86_64/dependencies/rhcos/4.1
    Change the LAN nic (ens33) to use 127.0.0.1 for DNS AND ensure `Ignore automatically Obtained DNS parameters` is ticked
 
    ```bash
-   nmtui-edit ens192
+   nmtui-edit ens33
    ```
 
    Restart Network Manager
@@ -410,6 +414,10 @@ wget https://mirror.openshift.com/pub/openshift-v4/x86_64/dependencies/rhcos/4.1
    systemctl enable nfs-server rpcbind
    systemctl start nfs-server rpcbind nfs-mountd
    ```
+## Change timezone to UTC
+```bash
+timedatectl set-timezone UTC
+```
 
 ## Generate and host install files
 
@@ -518,6 +526,19 @@ wget https://mirror.openshift.com/pub/openshift-v4/x86_64/dependencies/rhcos/4.1
    sudo coreos-installer install /dev/sda -u http://192.168.22.1:8080/ocp4/rhcos -I http://192.168.22.1:8080/ocp4/worker.ign --insecure --insecure-ignition
    ```
 
+   ## Update the firewall target to accept
+
+   ```bash
+   firewall-cmd --zone=internal --set-target=ACCEPT --permanent
+   firewall-cmd --zone=external --set-target=ACCEPT --permanent
+   firewall-cmd --reload
+   ```
+
+   ```bash
+   firewall-cmd --list-all --zone=internal
+   firewall-cmd --list-all --zone=external
+   ```
+
 ## Monitor the Bootstrap Process
 
 1. You can monitor the bootstrap process from the ocp-svc host at different log levels (debug, error, info)
@@ -559,6 +580,9 @@ wget https://mirror.openshift.com/pub/openshift-v4/x86_64/dependencies/rhcos/4.1
 
    ```bash
    export KUBECONFIG=~/ocp-install/auth/kubeconfig
+
+   cp ocp-install/auth/kubeconfig  .kube/config
+   
    # Test auth by viewing cluster nodes
    oc get nodes
    ```
