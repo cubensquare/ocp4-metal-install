@@ -93,6 +93,10 @@ Download all required files : [ V 4.19.0 ]
 - wget https://mirror.openshift.com/pub/openshift-v4/x86_64/dependencies/rhcos/4.19/4.19.0/rhcos-4.19.0-x86_64-live-iso.x86_64.iso
 - wget https://mirror.openshift.com/pub/openshift-v4/x86_64/dependencies/rhcos/4.19/4.19.0/rhcos-4.19.0-x86_64-metal.x86_64.raw.gz
 
+#Enable Hyper-V Equivalent in VMWare for Bootstrap, Master 1, 2, 3 and Worker 1, 2
+1. Click on Edit Environment setting for Bootstrap, Master and Worker before starting the VMs
+2. Select the Processors and Enable the Hyper-V equivalent in VMWare
+   ```Virtualize Intel VT-x/EPT or AMD-V/RVI```
 
 1. Move the files downloaded from the RedHat Cluster Manager site to the ocp-svc node
 
@@ -163,7 +167,7 @@ Download all required files : [ V 4.19.0 ]
 1. Set a Static IP for OCP network interface `nmtui-edit ens36` or edit `/etc/sysconfig/network-scripts/ifcfg-ens36`
   - Command to create a new connection
     ```bash
-     nmtui connection add con-name ens36  ifname ens36 type ethernet autoconnect yes ip4 192.168.22.1/24
+     nmcli connection add con-name ens36  ifname ens36 type ethernet autoconnect yes ip4 192.168.22.1/24
     ``` 
 
    - **Address**: 192.168.22.1
@@ -187,6 +191,12 @@ Download all required files : [ V 4.19.0 ]
 
    ```bash
    firewall-cmd --get-active-zones
+   ```
+   
+   If still the network is pointing to public, run the below command
+
+   ```bash
+   firewall-cmd --set-default-zone = internal
    ```
 
    Set masquerading (source-nat) on the both zones.
@@ -414,10 +424,11 @@ Download all required files : [ V 4.19.0 ]
    systemctl enable nfs-server rpcbind
    systemctl start nfs-server rpcbind nfs-mountd
    ```
-## Change timezone to UTC
-```bash
-timedatectl set-timezone UTC
-```
+   
+  ## Change timezone to UTC
+  ```bash
+  timedatectl set-timezone UTC
+  ```
 
 ## Generate and host install files
 
@@ -496,6 +507,11 @@ timedatectl set-timezone UTC
    curl localhost:8080/ocp4/
    ```
 
+   Before starting the Bootstrap, Master and Worker nodes, update the .vmx file in the vmware folder for each one of them. Add the below line at the end of the .vmx file
+   ```bash
+   disk.EnableUUID = "TRUE"
+   ```
+
 ## Deploy OpenShift
 
 1. Power on the ocp-bootstrap host and ocp-cp-\# hosts and select 'Tab' to enter boot configuration. Enter the following configuration:
@@ -548,6 +564,34 @@ timedatectl set-timezone UTC
    ```
 
 1. Once bootstrapping is complete the ocp-boostrap node [can be removed](#remove-the-bootstrap-node)
+
+##Kube-config Setup
+1. List and view the auth folder to verify the auth is created with kubeadmin password and kubeconfig
+2. Copy the kubeconfig inside the config folder
+
+```bash
+ls ocp-install/auth
+cp ocp-install/auth/kubeconfig .kube/config
+```
+
+##Check if the nodes and pods console is up and running
+
+1. To check the nodes
+```bash
+oc get nodes
+```
+
+2. To check the openshift console is up and running
+```bash
+oc get pod -n openshift-console
+```
+
+3. Once the console is up and running - shutdown the bootstrap and comment out the bootstrap in HAProxy and Restart
+4. To run the console in GUI, start the bastion(service node) as root and login. Open the browser and search ```[OpenShift Console URL](https://console-openshift-console.apps.lab.ocp.lan)``` and use the ```kubeadmin``` username and ```kubeadmin-password``` password
+5. To get the password for kube-admin, use the below command
+   ```bash
+   cat ocp-install/auth/kubeadmin-password
+   ```
 
 ## Remove the Bootstrap Node
 
