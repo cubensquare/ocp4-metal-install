@@ -93,7 +93,7 @@ Download all required files : [ V 4.19.0 ]
 - wget https://mirror.openshift.com/pub/openshift-v4/x86_64/dependencies/rhcos/4.19/4.19.0/rhcos-4.19.0-x86_64-live-iso.x86_64.iso
 - wget https://mirror.openshift.com/pub/openshift-v4/x86_64/dependencies/rhcos/4.19/4.19.0/rhcos-4.19.0-x86_64-metal.x86_64.raw.gz
 
-#Enable Hyper-V Equivalent in VMWare for Bootstrap, Master 1, 2, 3 and Worker 1, 2
+## Enable Hyper-V Equivalent in VMWare for Bootstrap, Master 1, 2, 3 and Worker 1, 2
 1. Click on Edit Environment setting for Bootstrap, Master and Worker before starting the VMs
 2. Select the Processors and Enable the Hyper-V equivalent in VMWare
    ```Virtualize Intel VT-x/EPT or AMD-V/RVI```
@@ -507,6 +507,7 @@ Download all required files : [ V 4.19.0 ]
    curl localhost:8080/ocp4/
    ```
 
+## .VMX file Setup
    Before starting the Bootstrap, Master and Worker nodes, update the .vmx file in the vmware folder for each one of them. Add the below line at the end of the .vmx file
    ```bash
    disk.EnableUUID = "TRUE"
