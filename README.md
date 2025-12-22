@@ -565,7 +565,7 @@ Download all required files : [ V 4.19.0 ]
 
 1. Once bootstrapping is complete the ocp-boostrap node [can be removed](#remove-the-bootstrap-node)
 
-##Kube-config Setup
+## Kube-config Setup
 1. List and view the auth folder to verify the auth is created with kubeadmin password and kubeconfig
 2. Copy the kubeconfig inside the config folder
 
@@ -574,7 +574,7 @@ ls ocp-install/auth
 cp ocp-install/auth/kubeconfig .kube/config
 ```
 
-##Check if the nodes and pods console is up and running
+## Check if the nodes and pods console is up and running
 
 1. To check the nodes
 ```bash
