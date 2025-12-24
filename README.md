@@ -196,7 +196,7 @@ Download all required files : [ V 4.19.0 ]
    If still the network is pointing to public, run the below command
 
    ```bash
-   firewall-cmd --set-default-zone = internal
+   firewall-cmd --set-default-zone=internal
    ```
 
    Set masquerading (source-nat) on the both zones.
