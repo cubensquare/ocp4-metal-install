@@ -47,29 +47,29 @@
 1. Create 3 Control Plane virtual machines with minimum settings:
    - Name: ocp-cp-# (Example ocp-cp-1)
    - 4vcpu
-   - 8GB RAM
-   - 50GB HDD
+   - 12GB RAM
+   - 75GB HDD
    - NIC connected to the OCP network
    - Load the rhcos-X.X.X-x86_64-installer.x86_64.iso image into the CD/DVD drive
 1. Create 2 Worker virtual machines (or more if you want) with minimum settings:
    - Name: ocp-w-# (Example ocp-w-1)
    - 4vcpu
-   - 8GB RAM
-   - 50GB HDD
+   - 12GB RAM
+   - 75GB HDD
    - NIC connected to the OCP network
    - Load the rhcos-X.X.X-x86_64-installer.x86_64.iso image into the CD/DVD drive
 1. Create a Bootstrap virtual machine (this vm will be deleted once installation completes) with minimum settings:
    - Name: ocp-boostrap
    - 4vcpu
-   - 8GB RAM
-   - 50GB HDD
+   - 12GB RAM
+   - 75GB HDD
    - NIC connected to the OCP network
    - Load the rhcos-X.X.X-x86_64-installer.x86_64.iso image into the CD/DVD drive
 1. Create a Services virtual machine with minimum settings:
    - Name: ocp-svc
    - 4vcpu
-   - 4GB RAM
-   - 120GB HDD
+   - 12GB RAM
+   - 75GB HDD
    - NIC1 connected to the VM Network (LAN)
    - NIC2 connected to the OCP network
    - Load the CentOS_8.iso image into the CD/DVD drive
