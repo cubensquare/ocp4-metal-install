@@ -520,6 +520,15 @@ Download all required files : [ V 4.19.0 ]
    disk.EnableUUID = "TRUE"
    ```
 
+# Do this before powering on any OCP node
+```bash
+firewall-cmd --zone=internal --set-target=ACCEPT --permanent
+firewall-cmd --zone=external --set-target=ACCEPT --permanent
+firewall-cmd --reload
+firewall-cmd --list-all --zone=internal
+```
+
+
 ## Deploy OpenShift
 
 1. Power on the ocp-bootstrap host and ocp-cp-\# hosts and select 'Tab' to enter boot configuration. Enter the following configuration:
