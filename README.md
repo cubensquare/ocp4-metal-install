@@ -217,15 +217,22 @@ Download all required files : [ V 4.19.0 ]
    Check the current settings of each zone
 
    ```bash
+   # Verify runtime masquerade is active
+   firewall-cmd --zone=external --query-masquerade
+   # Must say: yes
+   firewall-cmd --zone=internal --query-masquerade
+   # Must say: yes
+
+   # Verify IP forwarding is ON
+   cat /proc/sys/net/ipv4/ip_forward
+   # Must say: 1
    firewall-cmd --list-all --zone=internal
    firewall-cmd --list-all --zone=external
    ```
 
    When masquerading is enabled so is ip forwarding which basically makes this host a router. Check:
 
-   ```bash
-   cat /proc/sys/net/ipv4/ip_forward
-   ```
+
 
 1. Install and configure BIND DNS
 
