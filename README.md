@@ -32,9 +32,6 @@
    - Openshift Installer for Linux
    - Pull secret
    - Command Line Interface for Linux and your workstations OS
-   - Red Hat Enterprise Linux CoreOS (RHCOS)
-     - rhcos-X.X.X-x86_64-metal.x86_64.raw.gz
-     - rhcos-X.X.X-x86_64-installer.x86_64.iso (or rhcos-X.X.X-x86_64-live.x86_64.iso for newer versions)
 
 ## Prepare the 'Bare Metal' environment
 
@@ -87,7 +84,7 @@
 
 1. Boot the ocp-svc VM
 
-Download all required files : [ V 4.19.0 ]
+Download all required files : [ Download the latest version as per your requirement  ]
 - wget https://mirror.openshift.com/pub/openshift-v4/x86_64/clients/ocp/4.19.0/openshift-install-linux-4.19.0.tar.gz
 - wget https://mirror.openshift.com/pub/openshift-v4/x86_64/clients/ocp/4.19.0/openshift-client-linux-4.19.0.tar.gz
 - wget https://mirror.openshift.com/pub/openshift-v4/x86_64/dependencies/rhcos/4.19/4.19.0/rhcos-4.19.0-x86_64-live-iso.x86_64.iso
@@ -148,21 +145,6 @@ Download all required files : [ V 4.19.0 ]
    git clone https://github.com/cubensquare/ocp4-metal-install
    ```
 
-1. OPTIONAL: Create a file '~/.vimrc' and paste the following (this helps with editing in vim, particularly yaml files):
-
-   ```bash
-   cat <<EOT >> ~/.vimrc
-   syntax on
-   set nu et ai sts=0 ts=2 sw=2 list hls
-   EOT
-   ```
-
-   Update the preferred editor
-
-   ```bash
-   export OC_EDITOR="vim"
-   export KUBE_EDITOR="vim"
-   ```
 
 1. Set a Static IP for OCP network interface `nmtui-edit ens36` or edit `/etc/sysconfig/network-scripts/ifcfg-ens36`
   - Command to create a new connection
@@ -531,32 +513,24 @@ firewall-cmd --list-all --zone=internal
 
 ## Deploy OpenShift
 
-1. Power on the ocp-bootstrap host and ocp-cp-\# hosts and select 'Tab' to enter boot configuration. Enter the following configuration:
+1. Power on the ocp-bootstrap host and run below command once it completes the booting 
 
    ```bash
-   # Bootstrap Node - ocp-bootstrap
-   coreos.inst.install_dev=sda coreos.inst.image_url=http://192.168.22.1:8080/ocp4/rhcos coreos.inst.insecure=yes coreos.inst.ignition_url=http://192.168.22.1:8080/ocp4/bootstrap.ign
-   
-   # Or if you waited for it boot, use the following command then just reboot after it finishes and make sure you remove the attached .iso
-   sudo coreos-installer install /dev/sda -u http://192.168.22.1:8080/ocp4/rhcos -I http://192.168.22.1:8080/ocp4/bootstrap.ign --insecure --insecure-ignition
+  use the following command then just reboot after it finishes and make sure you remove the attached .iso
+   sudo coreos-installer install /dev/sda -I http://192.168.22.1:8080/ocp4/bootstrap.ign --insecure --insecure-ignition
    ```
 
    ```bash
    # Each of the Control Plane Nodes - ocp-cp-\#
-   coreos.inst.install_dev=sda coreos.inst.image_url=http://192.168.22.1:8080/ocp4/rhcos coreos.inst.insecure=yes coreos.inst.ignition_url=http://192.168.22.1:8080/ocp4/master.ign
-   
-   # Or if you waited for it boot, use the following command then just reboot after it finishes and make sure you remove the attached .iso
-   sudo coreos-installer install /dev/sda -u http://192.168.22.1:8080/ocp4/rhcos -I http://192.168.22.1:8080/ocp4/master.ign --insecure --insecure-ignition
+
+   sudo coreos-installer install /dev/sda -I http://192.168.22.1:8080/ocp4/master.ign --insecure --insecure-ignition
    ```
 
-1. Power on the ocp-w-\# hosts and select 'Tab' to enter boot configuration. Enter the following configuration:
+1. Power on the ocp-w-\# hosts and and run below command once it completes the booting :
 
    ```bash
-   # Each of the Worker Nodes - ocp-w-\#
-   coreos.inst.install_dev=sda coreos.inst.image_url=http://192.168.22.1:8080/ocp4/rhcos coreos.inst.insecure=yes coreos.inst.ignition_url=http://192.168.22.1:8080/ocp4/worker.ign
-   
-   # Or if you waited for it boot, use the following command then just reboot after it finishes and make sure you remove the attached .iso
-   sudo coreos-installer install /dev/sda -u http://192.168.22.1:8080/ocp4/rhcos -I http://192.168.22.1:8080/ocp4/worker.ign --insecure --insecure-ignition
+   use the following command then just reboot after it finishes and make sure you remove the attached .iso
+   sudo coreos-installer install /dev/sda -I http://192.168.22.1:8080/ocp4/worker.ign --insecure --insecure-ignition
    ```
 
    ## Update the firewall target to accept
