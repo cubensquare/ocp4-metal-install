@@ -22,7 +22,7 @@
 
 ## Download Software
 
-1. Download [CentOS 8 x86_64 image](https://www.centos.org/centos-linux/)
+1. Download the [CentOS Stream 9 boot ISO](https://www.centos.org/download/) (**CubenSquare lab:** already on the datastore, no download needed)
 1. Login to [RedHat OpenShift Cluster Manager](https://cloud.redhat.com/openshift)
 1. Select 'Create Cluster' from the 'Clusters' navigation menu
 1. Select 'RedHat OpenShift Container Platform'
@@ -37,7 +37,7 @@
 
 > VMware ESXi used in this guide
 
-1. Copy the CentOS 8 iso to an ESXi datastore
+1. Copy the CentOS Stream 9 iso to an ESXi datastore (**CubenSquare lab:** already in **datastore2 → ISO → `CentOS-Stream-9-boot.iso`**)
 1. Create a new Port Group called 'OCP' under Networking
     - (In case of VirtualBox choose "Internal Network" when creating each VM and give it the same name. ocp for instance)
     - (In case of ProxMox you may use the same network bridge and choose a specific VLAN tag. 50 for instance) 
@@ -76,18 +76,14 @@
 
 ## Configure Environmental Services
 
-1. Install CentOS8 on the ocp-svc host
+1. Install **CentOS Stream 9** on the ocp-svc host (use version 9, not 10: this guide's packages, e.g. `dhcp-server`, are not in CentOS Stream 10)
 
    - Remove the home dir partition and assign all free storage to '/'
    - Optionally you can install the 'Guest Tools' package to have monitoring and reporting in the VMware ESXi dashboard
    - Enable the LAN NIC only to obtain a DHCP address from the LAN network and make note of the IP address (ocp-svc_IP_address) assigned to the vm
    - **CubenSquare lab:** the LAN NIC is the one on **lab-net**; it gets a **10.10.0.x** address. In the installer, set **Installation Source → On the network → Closest mirror** (the boot ISO has no packages), and set a root password with **Allow root SSH login with password** ticked.
 
-   > **CubenSquare lab, required once after the first boot** (on the VM console, as root). Newer SSH servers temporarily block the lab bastion, which breaks your web terminal and SSH:
-   > ```bash
-   > echo "PerSourcePenaltyExemptList 192.168.1.96" > /etc/ssh/sshd_config.d/10-lab.conf
-   > systemctl restart sshd
-   > ```
+   - **CubenSquare lab:** if keys like `-` or `/` type wrong characters in the ESXi console, run `loadkeys us` (or pick English (US) as keyboard in the installer)
 
 1. Boot the ocp-svc VM
 
@@ -287,10 +283,7 @@ Download all required files : [ Download the latest version as per your requirem
 
    Install the DHCP Server
 
-   > CentOS Stream 10 / RHEL 10 no longer ship ISC DHCP in the standard repositories (Kea replaces it). Install it from EPEL first; the `dhcpd.conf` in this repo then works unchanged. On CentOS Stream 9 / CentOS 8 skip the EPEL line.
-
    ```bash
-   dnf install -y https://dl.fedoraproject.org/pub/epel/epel-release-latest-10.noarch.rpm
    dnf install dhcp-server -y
    ```
 
